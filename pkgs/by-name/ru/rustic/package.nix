@@ -5,6 +5,7 @@
   rustPlatform,
   installShellFiles,
   nix-update-script,
+  nixosTests,
   tzdata,
   fuse3,
   aws-lc,
@@ -54,7 +55,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     export TZDIR=${tzdata}/share/zoneinfo
   '';
 
-  passthru.updateScript = nix-update-script { };
+  passthru = {
+    updateScript = nix-update-script { };
+    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux { inherit (nixosTests) rustic; };
+  };
 
   meta = {
     homepage = "https://github.com/rustic-rs/rustic";
